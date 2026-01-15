@@ -1,5 +1,4 @@
 # **AgniKit: Unofficial Swift SDK for Firecrawl 🔥**
-[![Star History Chart](https://api.star-history.com/svg?repos=rryam/AgniKit&type=Date)](https://star-history.com/#rryam/AgniKit&Date)
 
 
 AgniKit is the unofficial Swift SDK for the [Firecrawl](https://www.firecrawl.dev) API for Firecrawl's web scraping and crawling capabilities into your Swift projects for prototyping and development!
@@ -103,3 +102,5 @@ AgniKit is available under the MIT license. See the LICENSE file for more info.
 ---
 
 AgniKit is *not* officially associated with Firecrawl. It is aimed for me to learn about its APIs and provide developers easy way to Firecrawl.
+
+[![Star History Chart](https://api.star-history.com/svg?repos=rryam/AgniKit&type=Date)](https://star-history.com/#rryam/AgniKit&Date)
