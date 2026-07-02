@@ -68,7 +68,13 @@ let crawlJob = try await agniKit.crawl(
 print("Crawl job started: \(crawlJob)")
 
 // Check crawl status
-let status = try await agniKit.getCrawlStatus(id: crawlJob["id"] as! String)
+guard let crawlID = crawlJob["id"] as? String else {
+    throw NSError(domain: "AgniKitExample", code: 1, userInfo: [
+        NSLocalizedDescriptionKey: "Crawl response did not include an id"
+    ])
+}
+
+let status = try await agniKit.getCrawlStatus(id: crawlID)
 print("Crawl status: \(status)")
 ```
 
@@ -81,7 +87,9 @@ let mapResult = try await agniKit.map(
     includeSubdomains: true,
     limit: 1000
 )
-print("Mapped links: \(mapResult["links"] as! [String])")
+if let links = mapResult["links"] as? [String] {
+    print("Mapped links: \(links)")
+}
 ```
 
 ### Canceling a crawl job
