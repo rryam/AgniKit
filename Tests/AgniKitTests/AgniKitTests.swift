@@ -2,6 +2,22 @@ import Testing
 @testable import AgniKit
 import Foundation
 
+private enum FirecrawlTestCredentials {
+  static var apiKey: String? {
+    guard let value = ProcessInfo.processInfo.environment["FIRECRAWL_API_KEY"],
+          !value.isEmpty
+    else {
+      return nil
+    }
+
+    return value
+  }
+
+  static var isConfigured: Bool {
+    apiKey != nil
+  }
+}
+
 /// A test suite for the AgniKit module.
 ///
 /// This suite contains tests for the functionality provided by the AgniKit module,
@@ -14,9 +30,13 @@ import Foundation
   ///
   /// This test demonstrates how to scrape a web page using AgniKit's scraping capabilities.
   /// It verifies that the scraped content contains expected elements from the Apple documentation.
-  @Test("Scrape Apple's Defining Tests documentation")
+  @Test(
+    "Scrape Apple's Defining Tests documentation",
+    .enabled(if: FirecrawlTestCredentials.isConfigured)
+  )
   func testWebScraping() async throws {
-    let agniKit = AgniKit(apiKey: "fc-4a967e2c76e34ca4809ebd606a9e2757")
+    let apiKey = try #require(FirecrawlTestCredentials.apiKey)
+    let agniKit = AgniKit(apiKey: apiKey)
     let url = "https://developer.apple.com/documentation/testing/definingtests"
     
     let scrapeResponse = try await agniKit.scrape(url: url)
@@ -36,9 +56,13 @@ import Foundation
   }
   
   /// Tests batch scraping functionality with multiple URLs
-  @Test("Batch scrape multiple documentation pages")
+  @Test(
+    "Batch scrape multiple documentation pages",
+    .enabled(if: FirecrawlTestCredentials.isConfigured)
+  )
   func testBatchScraping() async throws {
-    let agniKit = AgniKit(apiKey: "fc-4a967e2c76e34ca4809ebd606a9e2757")
+    let apiKey = try #require(FirecrawlTestCredentials.apiKey)
+    let agniKit = AgniKit(apiKey: apiKey)
     let urls = [
       "https://developer.apple.com/documentation/testing",
       "https://developer.apple.com/documentation/xctest"
@@ -52,9 +76,13 @@ import Foundation
   }
   
   /// Tests website crawling functionality
-  @Test("Crawl Apple's documentation site")
+  @Test(
+    "Crawl Apple's documentation site",
+    .enabled(if: FirecrawlTestCredentials.isConfigured)
+  )
   func testCrawling() async throws {
-    let agniKit = AgniKit(apiKey: "fc-4a967e2c76e34ca4809ebd606a9e2757")
+    let apiKey = try #require(FirecrawlTestCredentials.apiKey)
+    let agniKit = AgniKit(apiKey: apiKey)
     let url = "https://developer.apple.com/documentation/testing"
     
     let result = try await agniKit.crawl(
@@ -72,12 +100,16 @@ import Foundation
   /// and verifying the returned links and success status
   ///
   /// This test:
-  /// - Creates an AgniKit instance with test API key
+  /// - Creates an AgniKit instance with an environment-provided test API key
   /// - Maps the Apple Testing documentation URL with a limit of 10 links
   /// - Verifies the response contains success=true and non-empty links array
-  @Test("Map Apple's documentation site")
+  @Test(
+    "Map Apple's documentation site",
+    .enabled(if: FirecrawlTestCredentials.isConfigured)
+  )
   func testMapping() async throws {
-    let agniKit = AgniKit(apiKey: "fc-15d9574ec0a9482fa26a6b750aec14a9")
+    let apiKey = try #require(FirecrawlTestCredentials.apiKey)
+    let agniKit = AgniKit(apiKey: apiKey)
     let url = "https://developer.apple.com/documentation/testing"
     
     let result = try await agniKit.map(
